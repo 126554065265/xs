@@ -1,0 +1,257 @@
+/* assets/css/styles.css */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color: #0f172a; background: #ffffff; line-height: 1.6;
+}
+:root { --brand: #253b6e; --brand-dark:#22335d; --accent:#2b6cb0; --muted:#6b7280; --maxw:1100px; }
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+header.site-header { background: var(--brand); color:#fff; position: sticky; top:0; z-index: 50; }
+header .inner { display:flex; align-items:center; justify-content:space-between; height:72px; }
+.nav { display:flex; gap:18px; align-items:center; }
+.nav a { color:#cbd5e1; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:500; }
+.nav a:hover { color:#fff; background: rgba(255,255,255,.08); }
+.nav a.active { color:#fff; background: rgba(255,255,255,.14); }
+.brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; font-weight:700; }
+.brand img { height:36px; width:auto; }
+footer.site-footer { background: var(--brand-dark); color:#cbd5e1; padding:28px 0; margin-top:64px; }
+footer .links { display:flex; gap:16px; flex-wrap:wrap; }
+footer a { color:#e2e8f0; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+main { padding: 40px 0; }
+h1,h2,h3 { font-family: Georgia, "Times New Roman", serif; margin:0 0 16px; color:#0b132b; }
+.lead { font-size:1.15rem; color:#334155; }
+.hero { background: linear-gradient(180deg, #e8eefc, #ffffff); padding:64px 0; }
+.hero .grid { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:32px; align-items:center; }
+.hero img { width:100%; height:auto; border-radius:16px; box-shadow:0 20px 40px rgba(15,23,42,.15); }
+.cta { display:inline-block; background:var(--accent); color:#fff; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:600; }
+.cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:20px; }
+.card { border:1px solid #e5e7eb; border-radius:12px; padding:18px; background:#fff; box-shadow:0 6px 14px rgba(2,6,23,.04); text-align:center; }
+.table { width:100%; border-collapse:collapse; }
+.table th,.table td { border-bottom:1px solid #e5e7eb; padding:12px 10px; text-align:left; }
+.table th { background:#f8fafc; }
+.muted { color: var(--muted); } .spacer-sm{height:12px;} .spacer-md{height:24px;} .spacer-lg{height:48px;}
+@media (max-width:900px){ .hero .grid{grid-template-columns:1fr;} header .inner{height:auto; padding:14px 0; gap:10px;} .nav{flex-wrap:wrap;} }
+// assets/js/main.js
+(function() {
+  function buildHeader() {
+    const host = document.getElementById('site-header'); if (!host) return;
+    const items = [
+      { href:'index.html', label:'Home' },
+      { href:'about.html', label:'About' },
+      { href:'register.html', label:'Register' },
+      { href:'objectives.html', label:'Objectives' },
+      { href:'schedule.html', label:'Schedule' },
+      { href:'venue.html', label:'Location' },
+      { href:'resources.html', label:'Resources' },
+      { href:'contact.html', label:'Contact' }
+    ];
+    const current = location.pathname.split('/').pop() || 'index.html';
+    const links = items.map(i => `<a href="${i.href}" class="${i.href===current?'active':''}">${i.label}</a>`).join('');
+    host.innerHTML = `
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img alt="Logo" src="assets/img/logo.png" onerror="this.style.display='none'"/>
+      <span>Workshop on Innovation & IP</span>
+    </a>
+    <nav class="nav">${links}</nav>
+  </div>
+</header>`;
+  }
+  function buildFooter() {
+    const host = document.getElementById('site-footer'); if (!host) return;
+    const year = new Date().getFullYear();
+    host.innerHTML = `
+<footer class="site-footer">
+  <div class="container">
+    <div class="links">
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Register</a>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="muted">© ${year} Oman College of Health Sciences — Innovation & IP Workshop</div>
+  </div>
+</footer>`;
+  }
+  function initCountdown() {
+    const el = document.getElementById('countdown'); if (!el) return;
+    const deadline = el.getAttribute('data-deadline'); if (!deadline) return;
+    const target = new Date(deadline).getTime();
+    function tick() {
+      let s = Math.max(0, Math.floor((target - Date.now())/1000));
+      const d = Math.floor(s/86400); s -= d*86400;
+      const h = Math.floor(s/3600); s -= h*3600;
+      const m = Math.floor(s/60); s -= m*60;
+      el.innerHTML = [['Days',d],['Hours',h],['Minutes',m],['Seconds',s]]
+        .map(([k,v]) => `<div class="card"><h3>${v}</h3><div class="muted">${k}</div></div>`).join('');
+    }
+    tick(); setInterval(tick, 1000);
+  }
+  document.addEventListener('DOMContentLoaded', () => { buildHeader(); buildFooter(); initCountdown(); });
+})();
+<!-- index.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop on Innovation & Intellectual Property</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/img/favicon.ico">
+</head><body>
+<div id="site-header"></div>
+<main>
+  <section class="hero">
+    <div class="container grid">
+      <div>
+        <h1>Workshop on Innovation and Intellectual Property</h1>
+        <p class="lead">Hands-on program on healthcare innovation, design thinking, and IP.</p>
+        <div class="spacer-sm"></div>
+        <a class="cta" href="register.html">Register</a>
+        <div class="spacer-md"></div>
+        <div id="countdown" data-deadline="2025-11-30T08:00:00+04:00" class="cards"></div>
+      </div>
+      <div><img src="assets/img/hero.jpg" alt="Workshop illustration"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- about.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main>
+  <div class="container">
+    <h1>About the Workshop</h1>
+    <p>The workshop blends theory and practice to accelerate healthcare innovation across Oman, bringing together clinicians, administrators, and technologists.</p>
+    <div class="spacer-md"></div>
+  </div>
+  <div class="hero">
+    <div class="container grid">
+      <div>
+        <h2>What you will gain</h2>
+        <ul>
+          <li>Innovation literacy for healthcare</li>
+          <li>Design thinking methodology</li>
+          <li>IP fundamentals and pathways</li>
+          <li>Collaborative problem-solving</li>
+        </ul>
+      </div>
+      <div><img src="assets/img/about.jpg" alt="Healthcare professional illustration"></div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- objectives.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objectives — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Workshop Objectives</h1>
+  <div class="cards">
+    <div class="card"><h3>Healthcare Innovation Literacy</h3></div>
+    <div class="card"><h3>Design Thinking Application</h3></div>
+    <div class="card"><h3>IP Awareness and Strategy</h3></div>
+    <div class="card"><h3>Prototyping & Validation</h3></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- schedule.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Schedule</h1>
+  <table class="table">
+    <thead><tr><th>Time</th><th>Session</th><th>Speaker</th></tr></thead>
+    <tbody>
+      <tr><td>09:00</td><td>Opening & Keynote</td><td>TBD</td></tr>
+      <tr><td>10:00</td><td>Innovation Literacy</td><td>TBD</td></tr>
+      <tr><td>11:30</td><td>Design Thinking Workshop</td><td>TBD</td></tr>
+      <tr><td>14:00</td><td>IP Fundamentals</td><td>TBD</td></tr>
+    </tbody>
+  </table>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- register.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container center">
+  <h1>Register</h1>
+  <p class="lead">Secure your seat. Spaces are limited.</p>
+  <div class="spacer-sm"></div>
+  <a class="cta" href="#" target="_blank" rel="noopener">Open Registration Form</a>
+  <!-- Or embed a Google Form/Iframe here -->
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- venue.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Location</h1>
+  <p>Oman College of Health Sciences, Muscat — exact hall details TBA.</p>
+  <div class="spacer-md"></div>
+  <iframe title="Map" src="https://www.google.com/maps/embed?pb=" width="100%" height="360" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- resources.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>IP Resources</h1>
+  <ul>
+    <li><a href="#" target="_blank" rel="noopener">WIPO: IP Basics</a></li>
+    <li><a href="#" target="_blank" rel="noopener">Oman IP Office</a></li>
+    <li><a href="#" target="_blank" rel="noopener">Design Thinking Toolkit</a></li>
+  </ul>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
+<!-- contact.html -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Innovation & IP Workshop</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Contact</h1>
+  <p>Email: <a href="mailto:innovation@ochs.om">innovation@ochs.om</a></p>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/main.js"></script>
+</body></html>
